@@ -1,27 +1,27 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Load the data
+# gets the data from other file
 data = np.loadtxt("curve-data.csv", delimiter=",")
 
-# Split into x and y values
+# into x and y values
 x = data[:, 0]
 y = data[:, 1]
 
-# Fit a cubic polynomial
+
 coeffs = np.polyfit(x, y, 3)
 
 # Extract coefficients
 a, b, c, d = coeffs
 
 # Print the fitted function
-print("Fitted cubic curve:")
+print("The fitted cubic equation is:")
 print(f"y = {a:.6f}x^3 + {b:.6f}x^2 + {c:.6f}x + {d:.6f}")
 
-# Generate smooth x values for plotting
+
 x_fit = np.linspace(min(x), max(x), 500)
 
-# Calculate corresponding y values
+#  corresponding y values
 y_fit = np.polyval(coeffs, x_fit)
 
 # Plot original data
